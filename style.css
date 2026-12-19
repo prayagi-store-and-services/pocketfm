@@ -123,3 +123,14 @@ details.faq p{margin:10px 0 0}
 .season-note{margin:12px 0 0;font-size:14px;color:#d6e6f4}
 .season-note a{color:#fff;text-decoration:underline;font-weight:600}
 .done-dot{width:8px;height:8px;border-radius:50%;background:#187a4c;display:inline-block;box-shadow:0 0 0 3px rgba(24,122,76,.15)}
+
+/* Pocket FM covers (square, uncropped) */
+.story-cover{background:#0b1f36;display:flex;align-items:center;justify-content:center;padding:16px}
+.story-cover img{width:auto;height:200px;max-width:100%;object-fit:contain;border-radius:8px}
+.series-hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.series-hero .hero-copy{min-width:0}
+.hero-cover{width:150px;height:150px;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#0b1f36}
+@media (max-width:760px){
+  .series-hero{grid-template-columns:1fr;gap:14px}
+  .hero-cover{width:120px;height:120px}
+}

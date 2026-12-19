@@ -151,17 +151,20 @@ BODY = """<main class="wrap" id="main">
   <p class="crumbs"><a href="/pocketfm/">कहानियाँ</a> › <span>{hi}</span></p>
 
   <section class="series-hero">
-    <p class="kicker">Pocket FM · हिंदी ऑडियो सीरीज़</p>
-    <h1>{hi}</h1>
-    <p class="alt">{en}</p>
-    <div class="meta"><span>{genre}</span><span>हिंदी</span><span>{status_hi}</span><span>लेखक: Deepak Kushwaha</span></div>
-    <p class="lead">{lead}</p>
-    <div class="actions">
-      <a class="btn" href="{pf}" target="_blank" rel="noopener">Pocket FM पर सुनिए</a>
-      {second_btn}
+    <div class="hero-copy">
+      <p class="kicker">Pocket FM · हिंदी ऑडियो सीरीज़</p>
+      <h1>{hi}</h1>
+      <p class="alt">{en}</p>
+      <div class="meta"><span>{genre}</span><span>हिंदी</span><span>{status_hi}</span><span>लेखक: Deepak Kushwaha</span></div>
+      <p class="lead">{lead}</p>
+      <div class="actions">
+        <a class="btn" href="{pf}" target="_blank" rel="noopener">Pocket FM पर सुनिए</a>
+        {second_btn}
+      </div>
+      <p class="listen-note">सुनने के लिए Pocket FM ऐप चाहिए; ऐप की अपनी शर्तें लागू होती हैं।</p>
+      {season_note}
     </div>
-    <p class="listen-note">सुनने के लिए Pocket FM ऐप चाहिए; ऐप की अपनी शर्तें लागू होती हैं।</p>
-    {season_note}
+    <img class="hero-cover" src="/pocketfm/cover-{slug}.webp" alt="{hi} का कवर — Pocket FM" width="320" height="320" loading="eager">
   </section>
 
   <article class="series-body">
@@ -216,7 +219,7 @@ BODY = """<main class="wrap" id="main">
 
 def build(story):
     url = f"{BASE}/{story['slug']}.html"
-    img = f"{BASE}/og-{story['slug']}.png"
+    img = f"{BASE}/cover-{story['slug']}.webp"
     story_html = "\n        ".join(f"<p>{p}</p>" for p in story["story"])
     bullets_html = "\n          ".join(f"<li>{b}</li>" for b in story["bullets"])
     faq_html = "\n        ".join(
