@@ -12,7 +12,7 @@ CHECKED = "19 दिसंबर 2026"
 
 STORIES = [
  dict(
-  slug="srk-netra", hi="एसआरके नेत्रा", en="SRK Netra",
+  slug="srk-netra", hi="SRK Netra", en="एसआरके नेत्रा",
   genre="Drama", genre_hi="ड्रामा", eps=30, completed=True,
   pf="https://www.pocketfm.com/show/srk-netra/72dadfc40f4ff6db99e3dd745dfa61d8ddb5ff02",
   meta="एसआरके नेत्रा (SRK Netra) — Deepak Kushwaha की हिंदी ड्रामा सीरीज़, पूरे 30 एपिसोड के साथ Pocket FM पर। प्रयागराज की तीन दोस्त — श्रेया, ऋषु और खुशी — अपने पैरों पर खड़े होने की राह निकालती हैं।",
