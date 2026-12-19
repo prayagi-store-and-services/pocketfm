@@ -37,7 +37,8 @@
   root.addEventListener('focusin', stop);
   root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) start(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
-  root.addEventListener('keydown', function (e) {
+  document.addEventListener('keydown', function (e) {
+    if (!root.contains(e.target) && e.target !== document.body) return;
     if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); }
   });
