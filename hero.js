@@ -44,3 +44,13 @@
   });
   start();
 })();
+
+
+/* episode numbers ko latest.json se fresh rakhta hai (index par latest.js load) */
+(function () {
+  if (document.querySelector('script[src="/pocketfm/latest.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/pocketfm/latest.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
