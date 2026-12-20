@@ -48,7 +48,7 @@
           var t = document.createElement("span");
           t.className = "t-teaser";
           t.textContent = s.teaser;
-          t.style.cssText = "display:block;font-size:12.5px;line-height:1.45;opacity:.85;margin-top:5px";
+          t.style.cssText = "display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.45;opacity:.85;margin-top:5px";
           var go = body.querySelector(".t-go");
           if (go) body.insertBefore(t, go); else body.appendChild(t);
         }
