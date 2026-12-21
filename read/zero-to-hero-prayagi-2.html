@@ -48,7 +48,7 @@
 .eplist .n{font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:#8a8399;font-weight:700}
 .eplist .d{font-size:12px;color:var(--ink-2)}
 .eplist h3{margin:4px 0 6px;font-size:18.5px;color:var(--indigo);line-height:1.4}
-.eplist .teaser{margin:0;font-size:15.5px;line-height:1.75;color:#3c3752}
+.eplist .teaser{margin:0;font-size:15.5px;line-height:1.75;color:#3c3752}.teaser-note{display:inline-block;margin-left:6px;font-size:11.5px;letter-spacing:.4px;padding:1px 7px;border-radius:999px;background:#efe9dd;color:#6b6357;vertical-align:middle}
 .eplist .ep-foot{margin-top:12px;display:flex;gap:10px;align-items:center}
 .read-btn{display:inline-flex;align-items:center;gap:7px;background:var(--saffron);color:#2b1a00;text-decoration:none;
   font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:11px;border:1px solid var(--saffron)}
@@ -185,7 +185,7 @@
     }
     var html = rows.map(function (e) {
       var title = e.title || ('एपिसोड ' + e.n);
-      var teaser = e.teaser ? '<p class="teaser">' + esc(e.teaser) + '</p>' : '';
+      var teaser = e.teaser ? '<p class="teaser">' + esc(e.teaser) + (e.teaser_kind === 'summary' ? ' <span class="teaser-note">सारांश</span>' : '') + '</p>' : '';
       var cta = e.url
         ? '<a class="read-btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">पूरा पढ़ें <span aria-hidden="true">→</span></a>'
         : (CFG.pocketfm
