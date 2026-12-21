@@ -101,7 +101,7 @@ main{padding:26px 0 40px}
 .story-body .hook{margin:8px 0 0;font-size:15px;color:#3d3757;line-height:1.7}
 .story-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .story-meta span{font-size:12.5px;background:var(--paper-2);color:#4b4569;padding:3px 10px;border-radius:999px}
-.story .actions{margin-top:auto;padding-top:16px;display:flex;gap:10px}
+.story .actions{margin-top:auto;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap}
 .story .btn{flex:1}
 
 /* story page hero */
