@@ -70,6 +70,7 @@
 .qr-mini{display:flex;gap:12px;align-items:center;margin-top:14px;font-size:13px;color:var(--ink-2)}
 .qr-mini img{width:78px;height:78px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px}
 .about-story{margin:24px 0 4px;padding:20px 22px;background:#fff;border:1px solid #e6e0d6;border-radius:18px}.about-story h2{margin:0 0 10px;font-size:19px;color:#1b1740}.about-story p{margin:0 0 10px;font-size:15.5px;line-height:1.8;color:#3c3752}.about-story p:last-child{margin-bottom:0}.about-story .about-meta,.about-story .about-more{font-size:14.5px;color:#5a5470}.about-story a{color:#1b1740}
+button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padding-top:14px;border-top:1px solid #ece6da;font-size:15.5px;line-height:1.9;color:#2f2a45}.ep-full p{margin:0 0 12px}.ep-full p:last-child{margin-bottom:0}.ep-load{color:#6b6357;font-size:14.5px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -166,7 +167,7 @@
   var el = function (id) { return document.getElementById(id); };
   var listEl = el('ep-list'), countEl = el('ep-count'), searchEl = el('ep-search'), sortEl = el('ep-sort');
 
-  var state = { eps: [], order: 'desc', q: '' };
+  var state = { eps: [], order: 'desc', q: '', hasText: false };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -194,17 +195,23 @@
     var html = rows.map(function (e) {
       var title = e.title || ('एपिसोड ' + e.n);
       var teaser = e.teaser ? '<p class="teaser">' + esc(e.teaser) + '</p>' : '';
-      var cta = e.url
-        ? '<a class="read-btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">पूरा पढ़ें <span aria-hidden="true">→</span></a>'
-        : (CFG.pocketfm
-            ? '<a class="read-btn ghost" href="' + esc(CFG.pocketfm) + '" target="_blank" rel="noopener">Pocket FM पर सुनिए</a>'
-            : '<span class="soon">टेक्स्ट जल्द आ रहा है</span>');
+      var cta = '';
+      if (e.url) {
+        cta = '<a class="read-btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">पूरा पढ़ें <span aria-hidden="true">→</span></a>';
+      } else if (state.hasText) {
+        cta = '<button type="button" class="read-btn js-open" data-n="' + e.n + '">पूरा पढ़ें <span aria-hidden="true">→</span></button>';
+      }
+      if (CFG.pocketfm) {
+        cta += '<a class="read-btn ghost" href="' + esc(CFG.pocketfm) + '" target="_blank" rel="noopener">Pocket FM पर सुनिये</a>';
+      }
+      if (!cta) cta = '<span class="soon">टेक्स्ट जल्द आ रहा है</span>';
       var kicker = e.title ? '<span class="n">एपिसोड ' + e.n + '</span>' : '';
-      return '<li class="ep">' +
+      return '<li class="ep" id="ep-' + e.n + '">' +
         '<div class="ep-head">' + kicker +
         (e.date ? '<span class="d">' + fmtDate(e.date) + '</span>' : '') + '</div>' +
         '<h3>' + esc(title) + '</h3>' + teaser +
-        '<div class="ep-foot">' + cta + '</div></li>';
+        '<div class="ep-foot">' + cta + '</div>' +
+        '<div class="ep-full" data-full="' + e.n + '" hidden></div></li>';
     }).join('');
     listEl.innerHTML = html || '<li class="empty">कोई एपिसोड नहीं मिला।</li>';
     if (countEl) countEl.textContent = state.eps.length + ' एपिसोड' + (q ? ' · ' + rows.length + ' दिख रहे हैं' : '');
@@ -218,11 +225,72 @@
   }
 
   if (searchEl) searchEl.addEventListener('input', function () { state.q = searchEl.value; render(); });
+  var textPromise = null;
+  function loadText() {
+    if (textPromise) return textPromise;
+    textPromise = fetch('../data/episodes/' + slug + '.json', { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('no text'); return r.json(); })
+      .then(function (j) {
+        var map = {};
+        ((j && j.episodes) || []).forEach(function (e) { if (e && e.n != null && e.text) map[e.n] = e.text; });
+        return map;
+      })
+      .catch(function () { return {}; });
+    return textPromise;
+  }
+
+  function openEpisode(n, btn) {
+    var box = document.querySelector('.ep-full[data-full="' + n + '"]');
+    if (!box) return;
+    if (box.getAttribute('data-open') === '1') {
+      box.hidden = true; box.setAttribute('data-open', '0');
+      if (btn) btn.innerHTML = 'पूरा पढ़ें <span aria-hidden="true">→</span>';
+      return;
+    }
+    if (box.getAttribute('data-loaded') === '1') {
+      box.hidden = false; box.setAttribute('data-open', '1');
+      if (btn) btn.textContent = 'छिपाइये';
+      return;
+    }
+    box.innerHTML = '<p class="ep-load">टेक्स्ट खुल रहा है…</p>';
+    box.hidden = false;
+    loadText().then(function (map) {
+      var t = map && map[n];
+      if (!t) {
+        box.innerHTML = '<p class="ep-load">इस एपिसोड का टेक्स्ट अभी साइट पर नहीं है। ऊपर दिए बटन से Pocket FM पर सुन सकते हैं।</p>';
+        return;
+      }
+      box.innerHTML = String(t).split(/\n+/).map(function (p) {
+        return p.trim() ? '<p>' + esc(p) + '</p>' : '';
+      }).join('');
+      box.setAttribute('data-loaded', '1'); box.setAttribute('data-open', '1');
+      if (btn) btn.textContent = 'छिपाइये';
+      try { history.replaceState(null, '', '#ep-' + n); } catch (err) {}
+    });
+  }
+
+  listEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.js-open') : null;
+    if (!b) return;
+    openEpisode(parseInt(b.getAttribute('data-n'), 10), b);
+  });
+
   if (sortEl) sortEl.addEventListener('click', function () {
     state.order = state.order === 'desc' ? 'asc' : 'desc';
     sortEl.textContent = state.order === 'desc' ? 'नए पहले' : 'पुराने पहले';
     render();
   });
+
+  fetch('../data/episodes/' + slug + '.json', { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) return;
+    state.hasText = true;
+    render();
+    if (location.hash && /^#ep-\d+$/.test(location.hash)) {
+      var n0 = parseInt(location.hash.replace('#ep-', ''), 10);
+      var b0 = document.querySelector('.js-open[data-n="' + n0 + '"]');
+      if (b0) openEpisode(n0, b0);
+    }
+  }).catch(function () {});
 
   fetch('../data/stories/' + slug + '.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('no data'); return r.json(); })
