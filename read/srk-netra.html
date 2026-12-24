@@ -239,6 +239,17 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
     return textPromise;
   }
 
+  var epTextCache = {};
+  function loadEpText(n) {
+    if (epTextCache[n] !== undefined) return Promise.resolve(epTextCache[n]);
+    return fetch('../data/episodes/' + slug + '/' + n + '.json', { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('no ep'); return r.json(); })
+      .then(function (j) { var t = (j && j.text) || null; epTextCache[n] = t; return t; })
+      .catch(function () {
+        return loadText().then(function (m) { var t = (m && m[n]) || null; epTextCache[n] = t; return t; });
+      });
+  }
+
   function openEpisode(n, btn) {
     var box = document.querySelector('.ep-full[data-full="' + n + '"]');
     if (!box) return;
@@ -254,8 +265,7 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
     }
     box.innerHTML = '<p class="ep-load">टेक्स्ट खुल रहा है…</p>';
     box.hidden = false;
-    loadText().then(function (map) {
-      var t = map && map[n];
+    loadEpText(n).then(function (t) {
       if (!t) {
         box.innerHTML = '<p class="ep-load">इस एपिसोड का टेक्स्ट अभी साइट पर नहीं है। ऊपर दिए बटन से Pocket FM पर सुन सकते हैं।</p>';
         return;
