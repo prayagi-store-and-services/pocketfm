@@ -198,7 +198,7 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
       var cta = '';
       if (e.url) {
         cta = '<a class="read-btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">पूरा पढ़ें <span aria-hidden="true">→</span></a>';
-      } else if (state.hasText) {
+      } else {
         cta = '<button type="button" class="read-btn js-open" data-n="' + e.n + '">पूरा पढ़ें <span aria-hidden="true">→</span></button>';
       }
       if (CFG.pocketfm) {
@@ -267,7 +267,8 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
     box.hidden = false;
     loadEpText(n).then(function (t) {
       if (!t) {
-        box.innerHTML = '<p class="ep-load">इस एपिसोड का टेक्स्ट अभी साइट पर नहीं है। ऊपर दिए बटन से Pocket FM पर सुन सकते हैं।</p>';
+        box.innerHTML = '<p class="ep-load">इस एपिसोड का टेक्स्ट अभी नहीं आया। ऊपर दिए बटन से Pocket FM पर सुन सकते हैं।</p>';
+        if (btn) btn.innerHTML = 'पूरा पढ़ें <span aria-hidden="true">→</span>';
         return;
       }
       box.innerHTML = String(t).split(/\n+/).map(function (p) {
@@ -291,16 +292,6 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
     render();
   });
 
-  fetch('../data/episodes/' + slug + '.json', { method: 'HEAD' }).then(function (r) {
-    if (!r.ok) return;
-    state.hasText = true;
-    render();
-    if (location.hash && /^#ep-\d+$/.test(location.hash)) {
-      var n0 = parseInt(location.hash.replace('#ep-', ''), 10);
-      var b0 = document.querySelector('.js-open[data-n="' + n0 + '"]');
-      if (b0) openEpisode(n0, b0);
-    }
-  }).catch(function () {});
 
   fetch('../data/stories/' + slug + '.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('no data'); return r.json(); })
@@ -314,6 +305,11 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
       var b = el('blog-link');
       if (b && j.blog) { b.href = j.blog; b.hidden = false; }
       fill(total, byN);
+      if (location.hash && /^#ep-\d+$/.test(location.hash)) {
+        var n0 = parseInt(location.hash.replace('#ep-', ''), 10);
+        var b0 = document.querySelector('.js-open[data-n="' + n0 + '"]');
+        if (b0) openEpisode(n0, b0);
+      }
     })
     .catch(function () {
       fill(CFG.total || 0, {});
