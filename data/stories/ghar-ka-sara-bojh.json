@@ -3,7 +3,7 @@
  "title_hi": "घर का सारा बोझ",
  "title_en": "Ghar Ka Sara Bojh",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "episodes": [
   {
    "n": 1,
@@ -975,6 +975,18 @@
    "n": 162,
    "title": "फैसले से पहले",
    "date": "2026-12-23",
+   "teaser": ""
+  },
+  {
+   "n": 163,
+   "title": "नाप की सुबह",
+   "date": "2026-12-24",
+   "teaser": ""
+  },
+  {
+   "n": 164,
+   "title": "ताम्रवल की तारीख",
+   "date": "2026-12-24",
    "teaser": ""
   }
  ]
