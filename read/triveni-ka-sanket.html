@@ -198,7 +198,7 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
       var cta = '';
       if (e.url) {
         cta = '<a class="read-btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">पूरा पढ़ें <span aria-hidden="true">→</span></a>';
-      } else if (state.hasText) {
+      } else {
         cta = '<button type="button" class="read-btn js-open" data-n="' + e.n + '">पूरा पढ़ें <span aria-hidden="true">→</span></button>';
       }
       if (CFG.pocketfm) {
@@ -292,31 +292,6 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
     render();
   });
 
-  // Text availability: either one batch file (data/episodes/<slug>.json) or
-  // per-episode files (data/episodes/<slug>/<n>.json, newest episode probed).
-  // Only when nothing exists at all do we leave the "Pocket FM पर सुनिये" link alone.
-  var textChecked = false;
-  function enableText() {
-    if (textChecked) return;
-    textChecked = true;
-    var maxN = state.eps.length ? state.eps[state.eps.length - 1].n : 0;
-    var urls = ['../data/episodes/' + slug + '.json'];
-    if (maxN) urls.push('../data/episodes/' + slug + '/' + maxN + '.json');
-    Promise.all(urls.map(function (u) {
-      return fetch(u, { method: 'HEAD' })
-        .then(function (r) { return !!r.ok; })
-        .catch(function () { return false; });
-    })).then(function (res) {
-      if (!res.some(Boolean)) return;
-      state.hasText = true;
-      render();
-      if (location.hash && /^#ep-\d+$/.test(location.hash)) {
-        var n0 = parseInt(location.hash.replace('#ep-', ''), 10);
-        var b0 = document.querySelector('.js-open[data-n="' + n0 + '"]');
-        if (b0) openEpisode(n0, b0);
-      }
-    });
-  }
 
   fetch('../data/stories/' + slug + '.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('no data'); return r.json(); })
@@ -330,7 +305,11 @@ button.read-btn{font-family:inherit;cursor:pointer}.ep-full{margin-top:14px;padd
       var b = el('blog-link');
       if (b && j.blog) { b.href = j.blog; b.hidden = false; }
       fill(total, byN);
-      enableText();
+      if (location.hash && /^#ep-\d+$/.test(location.hash)) {
+        var n0 = parseInt(location.hash.replace('#ep-', ''), 10);
+        var b0 = document.querySelector('.js-open[data-n="' + n0 + '"]');
+        if (b0) openEpisode(n0, b0);
+      }
     })
     .catch(function () {
       fill(CFG.total || 0, {});
