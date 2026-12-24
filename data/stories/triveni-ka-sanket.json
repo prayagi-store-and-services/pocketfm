@@ -3,7 +3,7 @@
  "title_hi": "त्रिवेणी के संकेत",
  "title_en": "Triveni Ke Sanket",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "episodes": [
   {
    "n": 1,
@@ -933,6 +933,18 @@
    "n": 155,
    "title": "महंत का बयान",
    "date": "2026-12-23",
+   "teaser": ""
+  },
+  {
+   "n": 156,
+   "title": "आखिरी पन्ने का नाम",
+   "date": "2026-12-24",
+   "teaser": ""
+  },
+  {
+   "n": 157,
+   "title": "फैसले के बाद",
+   "date": "2026-12-24",
    "teaser": ""
   }
  ]
