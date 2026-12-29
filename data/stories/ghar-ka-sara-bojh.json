@@ -3,7 +3,7 @@
  "title_hi": "घर का सारा बोझ",
  "title_en": "Ghar Ka Sara Bojh",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "episodes": [
   {
    "n": 1,
@@ -1275,6 +1275,12 @@
    "n": 212,
    "title": "कुएं की सफाई",
    "date": "2026-12-28",
+   "teaser": ""
+  },
+  {
+   "n": 213,
+   "title": "दीवार गिरी",
+   "date": "2026-12-29",
    "teaser": ""
   }
  ]
