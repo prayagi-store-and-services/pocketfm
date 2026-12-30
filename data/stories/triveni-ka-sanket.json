@@ -3,7 +3,7 @@
  "title_hi": "त्रिवेणी के संकेत",
  "title_en": "Triveni Ke Sanket",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "episodes": [
   {
    "n": 1,
@@ -1293,6 +1293,12 @@
    "n": 215,
    "title": "मुहर टूटी",
    "date": "2026-12-29",
+   "teaser": ""
+  },
+  {
+   "n": 216,
+   "title": "रजिस्ट्रार का रजिस्टर",
+   "date": "2026-12-30",
    "teaser": ""
   }
  ]
