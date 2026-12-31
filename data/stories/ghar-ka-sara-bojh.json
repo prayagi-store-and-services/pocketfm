@@ -3,7 +3,7 @@
  "title_hi": "घर का सारा बोझ",
  "title_en": "Ghar Ka Sara Bojh",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "episodes": [
   {
    "n": 1,
@@ -1395,6 +1395,12 @@
    "n": 232,
    "title": "मान्यता मिली",
    "date": "2026-12-30",
+   "teaser": ""
+  },
+  {
+   "n": 233,
+   "title": "अनुदान की देरी",
+   "date": "2026-12-31",
    "teaser": ""
   }
  ]
