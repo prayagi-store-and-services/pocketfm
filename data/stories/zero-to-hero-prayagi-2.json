@@ -3,7 +3,7 @@
  "title_hi": "ज़ीरो टू हीरो प्रयागी 2",
  "title_en": "Zero To Hero Prayagi 2",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "episodes": [
   {
    "n": 1,
@@ -1503,6 +1503,12 @@
    "n": 250,
    "title": "पहली किस्त",
    "date": "2026-12-30",
+   "teaser": ""
+  },
+  {
+   "n": 251,
+   "title": "अशोक का बेटा",
+   "date": "2026-12-31",
    "teaser": ""
   }
  ]
