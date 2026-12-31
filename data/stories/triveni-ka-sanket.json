@@ -3,7 +3,7 @@
  "title_hi": "त्रिवेणी के संकेत",
  "title_en": "Triveni Ke Sanket",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "episodes": [
   {
    "n": 1,
@@ -1353,6 +1353,12 @@
    "n": 225,
    "title": "पहला नतीजा",
    "date": "2026-12-30",
+   "teaser": ""
+  },
+  {
+   "n": 226,
+   "title": "आगे की पढ़ाई",
+   "date": "2026-12-31",
    "teaser": ""
   }
  ]
