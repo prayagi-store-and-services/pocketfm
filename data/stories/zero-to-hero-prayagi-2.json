@@ -3,7 +3,7 @@
  "title_hi": "ज़ीरो टू हीरो प्रयागी 2",
  "title_en": "Zero To Hero Prayagi 2",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "episodes": [
   {
    "n": 1,
@@ -1563,6 +1563,12 @@
    "n": 260,
    "title": "फैसला आ गया",
    "date": "2026-12-31",
+   "teaser": ""
+  },
+  {
+   "n": 261,
+   "title": "अपील की चिट्ठी",
+   "date": "2027-01-01",
    "teaser": ""
   }
  ]
