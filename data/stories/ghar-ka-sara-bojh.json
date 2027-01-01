@@ -3,7 +3,7 @@
  "title_hi": "घर का सारा बोझ",
  "title_en": "Ghar Ka Sara Bojh",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "episodes": [
   {
    "n": 1,
@@ -1455,6 +1455,12 @@
    "n": 242,
    "title": "किताबों की अलमारी",
    "date": "2026-12-31",
+   "teaser": ""
+  },
+  {
+   "n": 243,
+   "title": "खोई हुई किताब",
+   "date": "2027-01-01",
    "teaser": ""
   }
  ]
