@@ -3,7 +3,7 @@
  "title_hi": "त्रिवेणी के संकेत",
  "title_en": "Triveni Ke Sanket",
  "author": "Deepak Kushwaha",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "episodes": [
   {
    "n": 1,
@@ -1413,6 +1413,12 @@
    "n": 235,
    "title": "बीस स्टूल",
    "date": "2026-12-31",
+   "teaser": ""
+  },
+  {
+   "n": 236,
+   "title": "नई रंदा",
+   "date": "2027-01-01",
    "teaser": ""
   }
  ]
