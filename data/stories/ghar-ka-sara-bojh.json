@@ -3,7 +3,7 @@
  "title_hi": "घर का सारा बोझ",
  "title_en": "Ghar Ka Sara Bojh",
  "author": "Deepak Kushwaha",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "episodes": [
   {
    "n": 1,
@@ -1515,6 +1515,12 @@
    "n": 252,
    "title": "सुधा का हौसला",
    "date": "2027-01-01",
+   "teaser": ""
+  },
+  {
+   "n": 253,
+   "title": "पहला पेपर",
+   "date": "2027-01-02",
    "teaser": ""
   }
  ]
