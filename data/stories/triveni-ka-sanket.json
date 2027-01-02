@@ -3,7 +3,7 @@
  "title_hi": "त्रिवेणी के संकेत",
  "title_en": "Triveni Ke Sanket",
  "author": "Deepak Kushwaha",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "episodes": [
   {
    "n": 1,
@@ -1473,6 +1473,12 @@
    "n": 245,
    "title": "दुकान का खाता",
    "date": "2027-01-01",
+   "teaser": ""
+  },
+  {
+   "n": 246,
+   "title": "छठी औरत",
+   "date": "2027-01-02",
    "teaser": ""
   }
  ]
