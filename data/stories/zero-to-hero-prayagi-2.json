@@ -3,7 +3,7 @@
  "title_hi": "ज़ीरो टू हीरो प्रयागी 2",
  "title_en": "Zero To Hero Prayagi 2",
  "author": "Deepak Kushwaha",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "episodes": [
   {
    "n": 1,
@@ -1623,6 +1623,12 @@
    "n": 270,
    "title": "लिखित फैसला",
    "date": "2027-01-01",
+   "teaser": ""
+  },
+  {
+   "n": 271,
+   "title": "तहसील का चक्कर",
+   "date": "2027-01-02",
    "teaser": ""
   }
  ]
